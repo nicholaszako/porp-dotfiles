@@ -53,8 +53,11 @@ input type:keyboard {
 # Start a terminal
 bindsym $mod+Return exec $term
 
-# Kill focused window
-bindsym $mod+q kill
+# Gracefully kill focused window
+bindsym $mod+w kill -s STOP
+
+# Forcefully kill focused window
+bindsym $mod+Shift+w kill -s KILL
 
 # Start your launcher
 bindsym $mod+d exec $menu
@@ -62,14 +65,14 @@ bindsym $mod+d exec $menu
 # Lock screen
 bindsym $mod+l exec swaylock
 
-# Resizing and dragging
-floating_modifier $mod normal
+# Exit sway
+bindsym $mod+Shift+l exec swaynag -t warning --button-gap 0 -m 'Quit sway?' -B 'Yes' 'swaymsg exit'
 
 # Reload the configuration file
 bindsym $mod+Shift+c reload
 
-# Exit sway
-bindsym $mod+Shift+q exec swaynag -t warning --button-gap 0 -m 'Quit sway?' -B 'Yes' 'swaymsg exit'
+# Resizing and dragging
+floating_modifier $mod normal
 
 # Move focus
 bindsym $mod+Left focus left
@@ -107,13 +110,9 @@ bindsym $mod+Shift+8 move container to workspace number 8
 bindsym $mod+Shift+9 move container to workspace number 9
 bindsym $mod+Shift+0 move container to workspace number 10
 
-# Horizontal and vertical split mode
-bindsym $mod+b splith
-bindsym $mod+v splitv
-
 # Layout styles
 bindsym $mod+s layout stacking
-bindsym $mod+w layout tabbed
+bindsym $mod+t layout tabbed
 bindsym $mod+e layout toggle split
 
 bindsym $mod+f fullscreen
@@ -168,17 +167,17 @@ bar {
 
 # Gaps between windows
 gaps inner 6px
-gaps outer 8px
+gaps outer 6px
 
 # Border width
 default_border pixel 2px
 default_floating_border pixel 2px
 
 #                       brd       bg        text      ind       child brd
-client.focused          #660088 #141216 #ffffff #660088 #660088
+client.focused          #660088 #141216 #ffffff #9900cc #660088
 client.focused_inactive #595959 #141216 #ffffff #595959 #595959
 client.unfocused        #595959 #141216 #ffffff #595959 #595959
-client.urgent           #ff0000 #141216 #ffffff #ff0000 #ff0000
+client.urgent           #d00000 #141216 #ffffff #ff0000 #d00000
 client.placeholder      #141216 #141216 #ffffff #bababa #bababa
 
 # Cursor
