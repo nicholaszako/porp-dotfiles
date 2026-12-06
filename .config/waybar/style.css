@@ -1,6 +1,7 @@
 /* https://docs.gtk.org/gtk3/css-properties.html */
 @define-color color-main #7c5a87;
 @define-color color-desat #7c5a87;
+@define-color color-alt #f53c3c;
 @define-color color-good #00cc66;
 @define-color color-okay #3399ff;
 @define-color color-bad #ea9d4b;
@@ -9,7 +10,9 @@
 
 * {
     /* `otf-font-awesome` is required to be installed for icons */
-    font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+    /* font-family: FontAwesome, Roboto, Helvetica, Arial, sans-serif; */
+    font-family: "Noto Sans SemiBold", sans-serif;
+    /* font-family: "JetBrains Mono", sans-serif; */
     font-size: 13px;
 }
 
@@ -80,7 +83,9 @@ button:hover {
 #scratchpad,
 #power-profiles-daemon,
 #mpd,
-#bluetooth {
+#bluetooth,
+#custom-notification,
+#custom-brightness {
     padding: 2px 8px;
     margin: 3px;
     color: #ffffff;
@@ -125,7 +130,7 @@ label:focus {
 }
 
 #wireplumber.muted {
-    background-color: #f53c3c;
+    background-color: @color-alt;
 }
 
 #temperature.low {
@@ -157,10 +162,8 @@ tooltip {
     border-radius: 0;
 }
 
-#custom-power {
-    font-size: 14px;
-    margin-left: 4px;
-    margin-right: 6px;
+#custom-notification.dnd-none, #custom-notification.dnd-notification {
+    background-color: @color-alt;
 }
 
 /* ------ */
@@ -172,7 +175,7 @@ tooltip {
 }
 
 #power-profiles-daemon.performance {
-    background-color: #f53c3c;
+    background-color: @color-alt;
     color: #ffffff;
 }
 
@@ -220,7 +223,7 @@ tooltip {
 }
 
 #mpd.disconnected {
-    background-color: #f53c3c;
+    background-color: @color-alt;
 }
 
 #mpd.stopped {
@@ -282,4 +285,10 @@ tooltip {
 
 #privacy-item.audio-out {
     background-color: #0069d4;
+}
+
+#custom-power {
+    font-size: 14px;
+    margin-left: 6px;
+    margin-right: 10px;
 }

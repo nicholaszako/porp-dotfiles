@@ -3,23 +3,41 @@
 set $mod Mod4
 
 set $term kitty
-set $menu rofi -show drun
+set $menu rofi -show drun -m 0 -run-shell-command '{terminal} -e zsh -ic "{cmd} && read"'
 
 ## Output ##
 
-output eDP-1 res 1920x1080@60Hz
-output * bg $HOME/Pictures/wp/wallhaven-5gk9q1.png fill
+output DP-1 res 1920x1080@180Hz pos 0 0
+output DP-2 res 1920x1080@75Hz pos 1920 0
+# output * bg $HOME/Pictures/wp/wallhaven-5gk9q1.png fill
+
+# Bind to workspaces
+workspace 1 output DP-1
+workspace 2 output DP-1
+workspace 3 output DP-1
+workspace 4 output DP-1
+workspace 5 output DP-1
+workspace 6 output DP-2
+workspace 7 output DP-2
+workspace 8 output DP-2
+workspace 9 output DP-2
+workspace 0 output DP-2
 
 ## Idle & startup ##
 
-exec swayidle -w \
-    timeout 150 'brightnessctl -s set 250' resume 'brightnessctl -r' \
-    timeout 180 'swaymsg "output * power off" && swaylock' resume 'swaymsg "output * power on"' \
-    timeout 300 'systemctl sleep' \
+exec swayidle -w -d \
+    timeout 600 'swaymsg "output * power off" && swaylock' \
+    resume 'swaymsg "output * power on"' \
     before-sleep 'swaylock'
-# Dim display after 150 seconds Idle
-# Power off display and lock after 180 seconds
-# Sleep after 300 seconds
+# Power off display and lock after 600 seconds
+
+# To dim display after 300 seconds:
+# timeout 300 'ddcutil --bus 3 setvcp 10 10 && ddcutil --bus 6 setvcp 10 10' \
+# resume 'ddcutil --bus 3 setvcp 10 100 && ddcutil --bus 6 setvcp 10 100' \
+
+# for_window [app_id="firefox"] inhibit_idle fullscreen
+for_window [class=".*"] inhibit_idle fullscreen
+for_window [app_id=".*"] inhibit_idle fullscreen
 
 # If you don't use gnome polkit, you can comment these out.
 exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
@@ -27,6 +45,9 @@ exec --no-startup-id sh -c ' eval $(gnome-keyring-daemon --login) eval $(gnome-k
 
 # Set opacity of inactive windows (Requires python-i3ipc)
 exec python $HOME/scripts/inactive-windows-transparency.py -o 0.75
+
+# Notification daemon
+exec swaync
 
 ## Input ##
 
@@ -61,6 +82,8 @@ bindsym $mod+Shift+w kill -s KILL
 
 # Start your launcher
 bindsym $mod+d exec $menu
+bindsym $mod+Shift+d exec zsh "/home/nick/scripts/"$(ls /home/nick/scripts/ | rofi -dmenu -m 0 -p "Run script")
+# bindsym $mod+Shift+d exec /home/nick/scripts/firefox.sh
 
 # Lock screen
 bindsym $mod+l exec swaylock
@@ -87,6 +110,8 @@ bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+Right move right
 
 # Switch to workspace
+bindsym $mod+Control+Left workspace prev
+bindsym $mod+Control+Right workspace next
 bindsym $mod+1 workspace number 1
 bindsym $mod+2 workspace number 2
 bindsym $mod+3 workspace number 3
@@ -155,7 +180,7 @@ bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
 bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 
 # Screenshot with grim
-bindsym Print exec grim
+bindsym $mod+x exec grim
 
 ## Status Bar ##
 
@@ -174,7 +199,7 @@ default_border pixel 2px
 default_floating_border pixel 2px
 
 #                       brd       bg        text      ind       child brd
-client.focused          #660088 #141216 #ffffff #9900cc #660088
+client.focused          #7c5a87 #141216 #ffffff #9900cc #660088
 client.focused_inactive #595959 #141216 #ffffff #595959 #595959
 client.unfocused        #595959 #141216 #ffffff #595959 #595959
 client.urgent           #d00000 #141216 #ffffff #ff0000 #d00000
@@ -184,3 +209,6 @@ client.placeholder      #141216 #141216 #ffffff #bababa #bababa
 seat seat0 xcursor_theme volantes 24
 
 include /etc/sway/config.d/*
+
+## Window Rules ##
+# for_window [title="Extension: .*"] floating enable
