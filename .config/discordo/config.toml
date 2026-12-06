@@ -1,0 +1,30 @@
+# General
+mouse = true
+typing_indicator.send = false
+sidebar.visible = true
+sidebar.indents.guild = 1
+sidebar.indents.channel = 1
+sidebar.indents.forum = 1
+sidebar.indents.dm = 1
+members_tree.visible = false
+ui.border.enabled = true
+ui.border.normal_set = "plain"
+ui.border.active_set = "plain"
+ui.guilds_tree.graphics = true
+ui.members_tree.graphics = false
+ui.scroll_bar.symbol_set = "box_drawing"
+ui.messages_list.compact = false
+ui.messages_list.grouping.interval = "5m0s"
+
+# Keybinds
+keybinds.suspend = ""							# Don't want to use suspend - sends SIGSTOP?
+keybinds.focus_previous = "shift+tab"
+keybinds.focus_next = "tab"
+keybinds.composer.undo = "ctrl+z"
+keybinds.autocomplete.select_up = "ctrl+p"		# Default, but I want it explicit
+keybinds.autocomplete.select_down = "ctrl+n"	# "
+
+# Style
+theme.title.active_style = { foreground = "#cd99ff", attributes = "bold" }
+theme.border.active_style = { foreground = "#cd99ff", attributes = "bold" }
+theme.guilds_tree.offline_style = { foreground = "white" }
