@@ -1,13 +1,9 @@
 ## Features
 - **Window Manager**: Sway
-- **Bar**: Waybar
+- **Bar, launcher, wall, lock, idle**: Noctalia
 - **Terminal**: Kitty
 - **Shell**: Zsh
-- **Launcher**: Rofi
 - **File Manager**: Yazi
-- **Wallpaper**: swaybg
-- **Lock Screen**: swaylock
-- **Idle Management:** swayidle
 - **Discord Client**: discordo
 
 ## Recommended packages
